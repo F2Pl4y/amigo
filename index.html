@@ -24,11 +24,16 @@
             border: 4px solid var(--brand-color);
         }
 
+        .timeline-dot-muted {
+            border: 4px solid #9ca3af;
+        }
+
         @media (forced-colors: active) {
             .text-brand { color: LinkText; }
             .border-brand,
             .cv-top-accent,
-            .timeline-dot { border-color: CanvasText; }
+            .timeline-dot,
+            .timeline-dot-muted { border-color: CanvasText; }
         }
 
         .balanced-heading {
@@ -47,7 +52,7 @@
         /* Estilos específicos para impresión o exportación a PDF (1 hoja A4) */
         @page {
             size: A4;
-            margin: 0.75cm 1cm;
+            margin: 0.65cm 0.95cm;
         }
 
         @media print {
@@ -56,14 +61,14 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 min-height: 0 !important;
-                font-size: 13px !important;
+                font-size: 12.5px !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
             #cv-container {
                 box-shadow: none !important;
                 margin: 0 !important;
-                padding: 0.3cm 0 0 0 !important;
+                padding: 0.25cm 0 0 0 !important;
                 width: 100% !important;
                 max-width: 100% !important;
             }
@@ -105,12 +110,12 @@
     <main id="cv-container" class="max-w-[21cm] mx-auto bg-white shadow-2xl px-8 py-7 sm:px-10 sm:py-8 cv-top-accent">
 
         <!-- Encabezado y datos de contacto -->
-        <header class="border-b-2 border-gray-200 pb-4 mb-4">
+        <header class="border-b-2 border-gray-200 pb-3.5 mb-3.5">
             <h1 class="balanced-heading text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight uppercase leading-tight">
                 Matias <span class="font-light text-gray-600">Hurtado Aquino</span>
             </h1>
             <p class="text-xs sm:text-sm font-semibold text-brand mt-1">
-                Estudiante de Ingeniería Industrial (4.º ciclo) &middot; Atención al Cliente, Salón y Apoyo Operativo
+                Estudiante de Ingeniería Industrial (4.º ciclo) &middot; Ventas, Atención al Cliente y Apoyo Operativo
             </p>
 
             <ul class="mt-3 flex flex-wrap gap-y-1.5 gap-x-4 text-xs sm:text-[13px] text-gray-700 font-medium" role="list">
@@ -147,70 +152,94 @@
         </header>
 
         <!-- Perfil Profesional -->
-        <section class="mb-4 avoid-break">
-            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
+        <section class="mb-3.5 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-1.5 uppercase tracking-wider">
                 Perfil Profesional
             </h2>
-            <p class="pretty-text text-gray-700 leading-snug text-xs sm:text-[13.5px]">
-                Joven responsable, proactivo y orientado al servicio, actualmente estudiante del 4.º ciclo de Ingeniería Industrial en la Universidad Tecnológica del Perú (UTP). Cuento con experiencia práctica en apoyo operativo y mantenimiento de ambientes en eventos sociales y recepciones privadas, desarrollando agilidad bajo presión, atención al detalle, trato cordial y altos estándares de orden e higiene. Busco integrarme a un equipo dinámico en puestos de atención al cliente, salón, vitrina, caja, apoyo en cocina/horno u operaciones, aportando puntualidad, rápido aprendizaje y compromiso.
+            <p class="pretty-text text-gray-700 leading-snug text-xs sm:text-[13px]">
+                Joven responsable, proactivo y orientado al servicio, estudiante del 4.º ciclo de Ingeniería Industrial en la Universidad Tecnológica del Perú (UTP). Cuento con experiencia práctica en ventas al por menor y mayor, elaboración de catálogos comerciales y apoyo operativo en eventos sociales, destacando por mi trato cordial, rapidez bajo presión, atención al detalle y altos estándares de orden e higiene. Busco integrarme a un equipo dinámico en puestos de atención al cliente, ventas, vitrina, caja, salón, apoyo en cocina/horno u operaciones.
             </p>
         </section>
 
-        <!-- Experiencia Práctica y de Eventos -->
-        <section class="mb-4 avoid-break">
-            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2.5 uppercase tracking-wider">
-                Experiencia Práctica y de Eventos
+        <!-- Experiencia Laboral y Práctica -->
+        <section class="mb-3.5 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
+                Experiencia Laboral y Práctica
             </h2>
 
-            <article class="relative pl-4">
-                <span aria-hidden="true" class="timeline-dot absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
-                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <h3 class="balanced-heading font-bold text-gray-900 text-sm sm:text-[15px]">
-                        Personal de Apoyo Operativo y Mantenimiento de Salón
-                    </h3>
-                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
-                        Servicios independientes
-                    </span>
-                </div>
-                <p class="text-gray-600 font-medium text-xs sm:text-[13px] mb-1.5">
-                    Eventos Sociales y Celebraciones Privadas (Bodas, recepciones y reuniones) &middot; Clientes particulares
-                </p>
-                <ul class="list-disc list-inside text-gray-700 text-xs sm:text-[13px] leading-snug space-y-1 ml-1">
-                    <li class="pretty-text">
-                        Supervisión y conservación continua de la presentación visual e higiene en salas de estar, lobby y servicios higiénicos, retirando oportunamente copas de vino, vasos, servilletas y residuos dejados por los invitados.
-                    </li>
-                    <li class="pretty-text">
-                        Atención inmediata ante derrames de vino, licores o bebidas en pista de baile, lobby y zonas de tránsito mediante trapeado y secado rápido, garantizando la limpieza del espacio y previniendo caídas o accidentes.
-                    </li>
-                    <li class="pretty-text">
-                        Recolección cuidadosa y traslado ordenado de cristalería y menaje hacia las áreas de apoyo para evitar quiebres y mantener las mesas y ambientes despejados durante toda la jornada.
-                    </li>
-                    <li class="pretty-text">
-                        Apoyo logístico antes, durante y al cierre de cada evento: orden y acomodo de mobiliario, reposición de insumos de higiene/servicio y soporte operativo en horas de mayor afluencia.
-                    </li>
-                    <li class="pretty-text">
-                        Trato discreto, amable y respetuoso con anfitriones e invitados, cumpliendo indicaciones con rapidez en horarios rotativos y trabajo en equipo bajo presión.
-                    </li>
-                </ul>
-            </article>
+            <div class="space-y-3">
+                <!-- Experiencia 1: Ventas y Catálogos -->
+                <article class="relative pl-4">
+                    <span aria-hidden="true" class="timeline-dot absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <h3 class="balanced-heading font-bold text-gray-900 text-sm sm:text-[14.5px]">
+                            Ventas y Apoyo Publicitario (Monturas de Lentes)
+                        </h3>
+                        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                            Comercio menor y mayor
+                        </span>
+                    </div>
+                    <p class="text-gray-600 font-medium text-xs sm:text-[12.5px] mb-1">
+                        Comercialización de Monturas Oftálmicas &middot; Ventas al por menor y al por mayor
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 text-xs sm:text-[12.5px] leading-snug space-y-0.5 ml-1">
+                        <li class="pretty-text">
+                            Atención al cliente y venta directa de monturas tanto al por menor como al por mayor, asesorando según modelos, estilos y requerimientos de compra.
+                        </li>
+                        <li class="pretty-text">
+                            Toma de fotografías comerciales de producto cuidando el encuadre, iluminación y presentación visual para resaltar los diseños disponibles.
+                        </li>
+                        <li class="pretty-text">
+                            Creación de catálogos digitales y material publicitario de apoyo para exhibición de mercadería, facilitando la difusión y toma de pedidos.
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Experiencia 2: Eventos -->
+                <article class="relative pl-4">
+                    <span aria-hidden="true" class="timeline-dot absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <h3 class="balanced-heading font-bold text-gray-900 text-sm sm:text-[14.5px]">
+                            Personal de Apoyo Operativo y Mantenimiento de Salón
+                        </h3>
+                        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                            Servicios independientes
+                        </span>
+                    </div>
+                    <p class="text-gray-600 font-medium text-xs sm:text-[12.5px] mb-1">
+                        Eventos Sociales y Celebraciones Privadas (Bodas, recepciones y reuniones) &middot; Clientes particulares
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 text-xs sm:text-[12.5px] leading-snug space-y-0.5 ml-1">
+                        <li class="pretty-text">
+                            Supervisión continua de la presentación visual e higiene en salas de estar, lobby y servicios higiénicos, retirando oportunamente copas, vasos, servilletas y residuos dejados por los invitados.
+                        </li>
+                        <li class="pretty-text">
+                            Atención inmediata ante derrames de licores o bebidas en pista de baile, lobby y zonas de tránsito mediante trapeado y secado rápido, garantizando la limpieza y previniendo accidentes.
+                        </li>
+                        <li class="pretty-text">
+                            Recolección cuidadosa de cristalería y menaje hacia áreas de apoyo, acomodo de mobiliario y trato cordial con invitados bajo presión y horarios rotativos.
+                        </li>
+                    </ul>
+                </article>
+            </div>
         </section>
 
         <!-- Formación Académica -->
-        <section class="mb-4 avoid-break">
-            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2.5 uppercase tracking-wider">
+        <section class="mb-3.5 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
                 Formación Académica
             </h2>
 
-            <ul class="space-y-2" role="list">
+            <ul class="space-y-1.5" role="list">
                 <li class="relative pl-4">
                     <span aria-hidden="true" class="timeline-dot absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                        <h3 class="balanced-heading font-bold text-gray-900 text-xs sm:text-[14px]">
+                        <h3 class="balanced-heading font-bold text-gray-900 text-xs sm:text-[13.5px]">
                             Ingeniería Industrial &mdash; 4.º ciclo (En curso)
                         </h3>
                         <span class="text-xs font-semibold text-brand">Actualidad</span>
                     </div>
-                    <p class="text-gray-700 text-xs sm:text-[13px]">
+                    <p class="text-gray-700 text-xs sm:text-[12.5px]">
                         Universidad Tecnológica del Perú (UTP) &middot; Facultad de Ingeniería
                     </p>
                     <p class="pretty-text text-gray-600 text-xs mt-0.5">
@@ -219,45 +248,42 @@
                 </li>
 
                 <li class="relative pl-4">
-                    <span aria-hidden="true" class="absolute left-0 top-1.5 w-2 h-2 bg-gray-400 rounded-full"></span>
-                    <h3 class="balanced-heading font-bold text-gray-900 text-xs sm:text-[14px]">
-                        Educación Secundaria Completa
+                    <span aria-hidden="true" class="timeline-dot-muted absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
+                    <h3 class="balanced-heading font-bold text-gray-900 text-xs sm:text-[13.5px]">
+                        Educación Secundaria Completa <span class="font-normal text-gray-600">&middot; Lima, Perú</span>
                     </h3>
-                    <p class="text-gray-600 text-xs">
-                        Lima, Perú
-                    </p>
                 </li>
             </ul>
         </section>
 
         <!-- Habilidades Clave -->
-        <section class="mb-4 avoid-break">
+        <section class="mb-3.5 avoid-break">
             <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
                 Habilidades Clave
             </h2>
             <ul class="flex flex-wrap gap-1.5" role="list">
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
+                    Ventas al por menor y mayor
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
                     Atención al cliente y trato cordial
                 </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
+                    Creación de catálogos y foto de producto
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
                     Orden, higiene y limpieza de áreas
                 </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
                     Manejo cuidadoso de cristalería y menaje
                 </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
-                    Trabajo bajo presión y rapidez de respuesta
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
+                    Trabajo bajo presión y rapidez
                 </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
                     Seguimiento de protocolos de servicio
                 </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
-                    Trabajo en equipo y comunicación
-                </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
-                    Control básico de insumos y orden operativo
-                </li>
-                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full text-xs font-medium border border-gray-200">
                     Microsoft Office / Excel (nivel usuario)
                 </li>
             </ul>
