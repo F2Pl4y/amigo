@@ -3,171 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV Junior Angel Castope</title>
+    <title>CV | Matias Hurtado Aquino</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Estilos específicos para cuando se imprima o guarde como PDF */
+        :root {
+            --brand-color: #1e3a8a;
+            --brand-hover: #172554;
+        }
+
+        .text-brand { color: var(--brand-color); }
+        .border-brand { border-color: var(--brand-color); }
+        .bg-brand { background-color: var(--brand-color); }
+        .btn-brand:hover { background-color: var(--brand-hover); }
+
+        .cv-top-accent {
+            border-top: 6px solid var(--brand-color);
+        }
+
+        .timeline-dot {
+            border: 4px solid var(--brand-color);
+        }
+
+        @media (forced-colors: active) {
+            .text-brand { color: LinkText; }
+            .border-brand,
+            .cv-top-accent,
+            .timeline-dot { border-color: CanvasText; }
+        }
+
+        .balanced-heading {
+            text-wrap: balance;
+        }
+
+        .pretty-text {
+            text-wrap: pretty;
+        }
+
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--brand-color);
+            outline-offset: 3px;
+        }
+
+        /* Estilos específicos para impresión o exportación a PDF (1 hoja A4) */
+        @page {
+            size: A4;
+            margin: 0.75cm 1cm;
+        }
+
         @media print {
             body {
-                background-color: white !important;
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                min-height: 0 !important;
+                font-size: 13px !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
             #cv-container {
                 box-shadow: none !important;
                 margin: 0 !important;
-                padding: 1cm !important;
+                padding: 0.3cm 0 0 0 !important;
                 width: 100% !important;
                 max-width: 100% !important;
+            }
+            .avoid-break {
+                break-inside: avoid;
             }
             .no-print {
                 display: none !important;
             }
+            a {
+                text-decoration: none !important;
+                color: inherit !important;
+            }
         }
-        
-        /* Tema de colores sutiles */
-        .text-brand { color: #dc2626; } /* Rojo similar a supermercados */
-        .border-brand { border-color: #dc2626; }
-        .bg-brand { background-color: #dc2626; }
     </style>
 </head>
-<body class="bg-gray-200 text-gray-800 font-sans py-8 min-h-screen">
+<body class="bg-gray-200 text-gray-800 font-sans py-6 sm:py-8 min-h-screen">
 
-    <!-- Botón de imprimir (no saldrá en el PDF) -->
-    <div class="max-w-[21cm] mx-auto flex justify-end mb-4 px-4 no-print">
-        <button onclick="window.print()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition-colors flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+    <!-- Barra de acciones (no aparece en la versión impresa/PDF) -->
+    <aside aria-label="Opciones de exportación" class="max-w-[21cm] mx-auto flex flex-wrap items-center justify-between gap-3 mb-4 px-4 no-print">
+        <p class="text-xs sm:text-sm text-gray-600">
+            Formato optimizado para 1 página A4 al guardar como PDF.
+        </p>
+        <button
+            id="print-btn"
+            type="button"
+            class="bg-brand btn-brand text-white font-bold py-2 px-5 rounded-lg shadow-md transition-colors flex items-center gap-2 min-h-[40px]"
+        >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
             Guardar como PDF / Imprimir
         </button>
-    </div>
+    </aside>
 
-    <!-- Contenedor del CV (Formato A4 aprox) -->
-    <div id="cv-container" class="max-w-[21cm] mx-auto bg-white shadow-2xl p-10 sm:p-14 relative overflow-hidden">
-        
-        <!-- Elemento decorativo superior -->
-        <div class="absolute top-0 left-0 w-full h-2 bg-brand"></div>
+    <!-- Contenedor principal del CV (Formato A4) -->
+    <main id="cv-container" class="max-w-[21cm] mx-auto bg-white shadow-2xl px-8 py-7 sm:px-10 sm:py-8 cv-top-accent">
 
-        <!-- Encabezado -->
-        <header class="border-b-2 border-gray-200 pb-6 mb-6">
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight uppercase">
-                Angel Junior
+        <!-- Encabezado y datos de contacto -->
+        <header class="border-b-2 border-gray-200 pb-4 mb-4">
+            <h1 class="balanced-heading text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight uppercase leading-tight">
+                Matias <span class="font-light text-gray-600">Hurtado Aquino</span>
             </h1>
-            <h2 class="text-2xl sm:text-3xl font-light text-gray-600 mt-1 uppercase">
-                Castope Fernandez
-            </h2>
-            
-            <!-- Datos de contacto -->
-            <div class="mt-6 flex flex-wrap gap-y-3 gap-x-6 text-sm text-gray-700 font-medium">
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                    939 228 357
-                </div>
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    castope24_14@hotmail.com
-                </div>
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Villa El Salvador, Lima
-                </div>
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                    DNI: 75111897
-                </div>
-            </div>
+            <p class="text-xs sm:text-sm font-semibold text-brand mt-1">
+                Estudiante de Ingeniería Industrial (4.º ciclo) &middot; Atención al Cliente, Salón y Apoyo Operativo
+            </p>
+
+            <ul class="mt-3 flex flex-wrap gap-y-1.5 gap-x-4 text-xs sm:text-[13px] text-gray-700 font-medium" role="list">
+                <li class="flex items-center gap-1.5">
+                    <svg aria-hidden="true" class="w-4 h-4 text-brand shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <a href="tel:+51960058529" class="hover:underline">960 058 529</a>
+                </li>
+                <li class="flex items-center gap-1.5">
+                    <svg aria-hidden="true" class="w-4 h-4 text-brand shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <a href="mailto:matias.hurtado.aquino@gmail.com" class="hover:underline">matias.hurtado.aquino@gmail.com</a>
+                </li>
+                <li class="flex items-center gap-1.5">
+                    <svg aria-hidden="true" class="w-4 h-4 text-brand shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>San Juan de Miraflores, Lima</span>
+                </li>
+                <li class="flex items-center gap-1.5">
+                    <svg aria-hidden="true" class="w-4 h-4 text-brand shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                        <circle cx="8" cy="12" r="2"></circle>
+                        <line x1="13" y1="10" x2="19" y2="10"></line>
+                        <line x1="13" y1="14" x2="18" y2="14"></line>
+                    </svg>
+                    <span>DNI: 74080835</span>
+                </li>
+            </ul>
         </header>
 
-        <!-- Perfil -->
-        <section class="mb-8">
-            <h3 class="text-lg font-bold text-gray-900 border-l-4 border-brand pl-3 mb-3 uppercase tracking-wider">Perfil Profesional</h3>
-            <p class="text-gray-700 leading-relaxed text-justify text-sm sm:text-base">
-                Joven proactivo, responsable y dinámico, con sólida experiencia práctica en el sector comercial de mercados tradicionales y bodegas. Especializado en la reposición de mercadería, atención al cliente y mantenimiento del orden en puntos de venta. Acostumbrado al trabajo físico, con alta capacidad para trabajar en equipo y enfocado en la satisfacción del cliente. Busco integrarme a una empresa sólida en el sector retail donde pueda aportar mi compromiso, asegurar la correcta exhibición de los productos y seguir desarrollándome profesionalmente.
+        <!-- Perfil Profesional -->
+        <section class="mb-4 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
+                Perfil Profesional
+            </h2>
+            <p class="pretty-text text-gray-700 leading-snug text-xs sm:text-[13.5px]">
+                Joven responsable, proactivo y orientado al servicio, actualmente estudiante del 4.º ciclo de Ingeniería Industrial en la Universidad Tecnológica del Perú (UTP). Cuento con experiencia práctica en apoyo operativo y mantenimiento de ambientes en eventos sociales y recepciones privadas, desarrollando agilidad bajo presión, atención al detalle, trato cordial y altos estándares de orden e higiene. Busco integrarme a un equipo dinámico en puestos de atención al cliente, salón, vitrina, caja, apoyo en cocina/horno u operaciones, aportando puntualidad, rápido aprendizaje y compromiso.
             </p>
         </section>
 
-        <!-- Experiencia Laboral -->
-        <section class="mb-8">
-            <h3 class="text-lg font-bold text-gray-900 border-l-4 border-brand pl-3 mb-4 uppercase tracking-wider">Experiencia Laboral</h3>
-            
-            <div class="space-y-6">
-                <!-- Experiencia 1 -->
-                <div class="relative pl-4">
-                    <div class="absolute left-0 top-1.5 w-2 h-2 bg-brand rounded-full"></div>
-                    <h4 class="font-bold text-gray-900 text-base">Reponedor y Atención al Cliente</h4>
-                    <p class="text-gray-600 font-medium text-sm mb-2">Mercado Santa Rosa (Chorrillos)</p>
-                    <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 ml-1">
-                        <li>Atención directa y cordial a los clientes, asegurando una buena experiencia de compra.</li>
-                        <li>Recepción, carga y descarga de mercadería de manera eficiente.</li>
-                        <li>Mantenimiento del orden, limpieza y correcta exhibición de los productos en los puestos asignados.</li>
-                    </ul>
-                </div>
+        <!-- Experiencia Práctica y de Eventos -->
+        <section class="mb-4 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2.5 uppercase tracking-wider">
+                Experiencia Práctica y de Eventos
+            </h2>
 
-                <!-- Experiencia 2 -->
-                <div class="relative pl-4">
-                    <div class="absolute left-0 top-1.5 w-2 h-2 bg-brand rounded-full"></div>
-                    <h4 class="font-bold text-gray-900 text-base">Reponedor de Mercadería</h4>
-                    <p class="text-gray-600 font-medium text-sm mb-2">Bodegas - Mercado 12 de Mayo (Av. Modelo)</p>
-                    <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 ml-1">
-                        <li>Responsable de la reposición constante y acomodo de productos en góndolas y estantes.</li>
-                        <li>Revisión rigurosa de fechas de vencimiento y rotación de productos (método PEPS).</li>
-                        <li>Control de stock básico y apoyo en el inventario general del local.</li>
-                    </ul>
+            <article class="relative pl-4">
+                <span aria-hidden="true" class="timeline-dot absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h3 class="balanced-heading font-bold text-gray-900 text-sm sm:text-[15px]">
+                        Personal de Apoyo Operativo y Mantenimiento de Salón
+                    </h3>
+                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                        Servicios independientes
+                    </span>
                 </div>
-
-                <!-- Experiencia 3 -->
-                <div class="relative pl-4">
-                    <div class="absolute left-0 top-1.5 w-2 h-2 bg-brand rounded-full"></div>
-                    <h4 class="font-bold text-gray-900 text-base">Asistente de Ventas y Reposición</h4>
-                    <p class="text-gray-600 font-medium text-sm mb-2">Mercados Tradicionales</p>
-                    <ul class="list-disc list-inside text-gray-700 text-sm space-y-1 ml-1">
-                        <li>Apoyo integral en las operaciones diarias de diversos puestos en mercados tradicionales.</li>
-                        <li>Clasificación y acomodo de mercadería según categorías para facilitar la compra.</li>
-                        <li>Mantenimiento constante de la limpieza y seguridad del área de trabajo.</li>
-                    </ul>
-                </div>
-            </div>
+                <p class="text-gray-600 font-medium text-xs sm:text-[13px] mb-1.5">
+                    Eventos Sociales y Celebraciones Privadas (Bodas, recepciones y reuniones) &middot; Clientes particulares
+                </p>
+                <ul class="list-disc list-inside text-gray-700 text-xs sm:text-[13px] leading-snug space-y-1 ml-1">
+                    <li class="pretty-text">
+                        Supervisión y conservación continua de la presentación visual e higiene en salas de estar, lobby y servicios higiénicos, retirando oportunamente copas de vino, vasos, servilletas y residuos dejados por los invitados.
+                    </li>
+                    <li class="pretty-text">
+                        Atención inmediata ante derrames de vino, licores o bebidas en pista de baile, lobby y zonas de tránsito mediante trapeado y secado rápido, garantizando la limpieza del espacio y previniendo caídas o accidentes.
+                    </li>
+                    <li class="pretty-text">
+                        Recolección cuidadosa y traslado ordenado de cristalería y menaje hacia las áreas de apoyo para evitar quiebres y mantener las mesas y ambientes despejados durante toda la jornada.
+                    </li>
+                    <li class="pretty-text">
+                        Apoyo logístico antes, durante y al cierre de cada evento: orden y acomodo de mobiliario, reposición de insumos de higiene/servicio y soporte operativo en horas de mayor afluencia.
+                    </li>
+                    <li class="pretty-text">
+                        Trato discreto, amable y respetuoso con anfitriones e invitados, cumpliendo indicaciones con rapidez en horarios rotativos y trabajo en equipo bajo presión.
+                    </li>
+                </ul>
+            </article>
         </section>
 
         <!-- Formación Académica -->
-        <section class="mb-8">
-            <h3 class="text-lg font-bold text-gray-900 border-l-4 border-brand pl-3 mb-4 uppercase tracking-wider">Formación Académica</h3>
-            
-            <div class="space-y-4">
-                <div class="relative pl-4">
-                    <div class="absolute left-0 top-1.5 w-2 h-2 bg-brand rounded-full"></div>
-                    <h4 class="font-bold text-gray-900 text-sm">Estudios en Computación e Informática (trunco)</h4>
-                    <p class="text-gray-700 text-sm">Instituto Cesca | 2018 - 2019</p>
-                </div>
+        <section class="mb-4 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2.5 uppercase tracking-wider">
+                Formación Académica
+            </h2>
 
-                <div class="relative pl-4">
-                    <div class="absolute left-0 top-1.5 w-2 h-2 bg-gray-400 rounded-full"></div>
-                    <h4 class="font-bold text-gray-900 text-sm">Educación Secundaria</h4>
-                    <p class="text-gray-700 text-sm">I.E. Juan Mejía Vaca</p>
-                    <p class="text-gray-700 text-sm">I.E. Lucrecia Vargas</p>
-                </div>
+            <ul class="space-y-2" role="list">
+                <li class="relative pl-4">
+                    <span aria-hidden="true" class="timeline-dot absolute left-0 top-1.5 w-2 h-2 rounded-full"></span>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <h3 class="balanced-heading font-bold text-gray-900 text-xs sm:text-[14px]">
+                            Ingeniería Industrial &mdash; 4.º ciclo (En curso)
+                        </h3>
+                        <span class="text-xs font-semibold text-brand">Actualidad</span>
+                    </div>
+                    <p class="text-gray-700 text-xs sm:text-[13px]">
+                        Universidad Tecnológica del Perú (UTP) &middot; Facultad de Ingeniería
+                    </p>
+                    <p class="pretty-text text-gray-600 text-xs mt-0.5">
+                        Formación orientada a organización de operaciones, mejora de procesos, estadística, control de costos y herramientas informáticas.
+                    </p>
+                </li>
 
-                <div class="relative pl-4">
-                    <div class="absolute left-0 top-1.5 w-2 h-2 bg-gray-400 rounded-full"></div>
-                    <h4 class="font-bold text-gray-900 text-sm">Educación Primaria</h4>
-                    <p class="text-gray-700 text-sm">I.E. 1101 Leoncio Prado (Chiclayo)</p>
-                </div>
-            </div>
+                <li class="relative pl-4">
+                    <span aria-hidden="true" class="absolute left-0 top-1.5 w-2 h-2 bg-gray-400 rounded-full"></span>
+                    <h3 class="balanced-heading font-bold text-gray-900 text-xs sm:text-[14px]">
+                        Educación Secundaria Completa
+                    </h3>
+                    <p class="text-gray-600 text-xs">
+                        Lima, Perú
+                    </p>
+                </li>
+            </ul>
         </section>
 
-        <!-- Habilidades -->
-        <section>
-            <h3 class="text-lg font-bold text-gray-900 border-l-4 border-brand pl-3 mb-4 uppercase tracking-wider">Habilidades Clave</h3>
-            <div class="flex flex-wrap gap-2">
-                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">Reposición de mercadería</span>
-                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">Atención al cliente</span>
-                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">Rotación de productos (PEPS)</span>
-                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">Conocimientos de Informática</span>
-                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">Trabajo físico y dinámico</span>
-                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">Orden y limpieza</span>
-            </div>
+        <!-- Habilidades Clave -->
+        <section class="mb-4 avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
+                Habilidades Clave
+            </h2>
+            <ul class="flex flex-wrap gap-1.5" role="list">
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Atención al cliente y trato cordial
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Orden, higiene y limpieza de áreas
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Manejo cuidadoso de cristalería y menaje
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Trabajo bajo presión y rapidez de respuesta
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Seguimiento de protocolos de servicio
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Trabajo en equipo y comunicación
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Control básico de insumos y orden operativo
+                </li>
+                <li class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-xs font-medium border border-gray-200">
+                    Microsoft Office / Excel (nivel usuario)
+                </li>
+            </ul>
         </section>
 
-    </div>
+        <!-- Disponibilidad e Información Adicional -->
+        <section class="avoid-break">
+            <h2 class="text-sm sm:text-base font-bold text-gray-900 border-l-4 border-brand pl-3 mb-2 uppercase tracking-wider">
+                Disponibilidad e Información Adicional
+            </h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1 text-xs text-gray-700 leading-snug" role="list">
+                <li class="pretty-text">
+                    <strong class="text-gray-900">Disponibilidad:</strong> Inmediata, para turnos rotativos (Part Time o Full Time).
+                </li>
+                <li class="pretty-text">
+                    <strong class="text-gray-900">Movilidad:</strong> Fácil acceso desde San Juan de Miraflores hacia Lima Sur y Lima Centro.
+                </li>
+                <li class="pretty-text">
+                    <strong class="text-gray-900">Disposición operativa:</strong> Apto para trabajo dinámico de pie, carga ligera y apoyo multifuncional.
+                </li>
+                <li class="pretty-text">
+                    <strong class="text-gray-900">Aprendizaje rápido:</strong> Facilidad para adaptarse a caja, vitrina, salón o apoyo en cocina/horno.
+                </li>
+            </ul>
+        </section>
 
+    </main>
+
+    <script>
+        document.getElementById('print-btn')?.addEventListener('click', () => {
+            window.print();
+        });
+    </script>
 </body>
 </html>
